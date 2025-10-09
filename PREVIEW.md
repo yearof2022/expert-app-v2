@@ -1,15 +1,30 @@
 # Previewing `platform_v_5.jsx`
 
-This repository only contains the main dashboard component. To spin up a working preview you will need to provide a React tooling stack locally because the execution environment used for this change does not allow downloading npm packages (registry access returns HTTP 403).
+A complete Vite workspace is now included so you can run the dashboard locally without any extra scaffolding. The entry point wraps the `platform_v_5.jsx` export and wires up Tailwind CSS, Sonner toasts, and the lightweight UI primitives used throughout the experience.
 
-## Local preview steps
+## Prerequisites
+- Node.js 18 or newer
+- npm 9 or newer (or another package manager that understands the supplied `package.json`)
 
-1. Make sure you have Node.js 18+ installed.
-2. Run `npm install` to pull the dependencies listed in `package.json`.
-3. Create a minimal Vite entry point (for example `src/main.tsx`) that renders the default export from `platform_v_5.jsx` and mount it onto an element in `index.html`.
-4. Start the dev server with `npm run dev` and open the shown URL.
+## Install & run
+```bash
+npm install
+npm run dev
+```
+The development server starts on <http://localhost:5173> by default. Any changes to files under `src/` hot-reload automatically.
+
+## Project layout
+```
+.
+├── index.html              # Vite HTML entry that mounts the app
+├── platform_v_5.jsx        # Re-exports the main dashboard component
+├── src/
+│   ├── App.tsx             # Full dashboard implementation
+│   ├── main.tsx            # React 18 bootstrap + Sonner Toaster
+│   ├── index.css           # Tailwind base layer + dialog helpers
+│   └── components/ui/      # Minimal UI primitives used by the app
+└── tailwind.config.js      # Tailwind configuration for the preview
+```
 
 > **Note**
-> During development here we attempted to install the dependencies, but the registry responded with `403 Forbidden` (see terminal log in this commit). Because of that limitation we were unable to launch the dev server or capture a screenshot directly inside this workspace.
-
-If you already have an existing React host shell, you can alternatively import the component there and reuse its local storage–backed data model for the demonstration.
+> The execution environment used to prepare this change still cannot reach the public npm registry (HTTP 403). Running the preview therefore requires installing dependencies on a network that can reach npm.
